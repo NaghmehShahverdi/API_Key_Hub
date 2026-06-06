@@ -120,3 +120,18 @@ export async function deleteApiKey(id: string) {
 
   return Boolean(data);
 }
+
+export async function validateApiKey(key: string) {
+  const { data, error } = await getSupabase()
+    .from("api_keys")
+    .select("id")
+    .eq("key", key)
+    .eq("status", "active")
+    .maybeSingle();
+
+  if (error) {
+    throw error;
+  }
+
+  return Boolean(data);
+}

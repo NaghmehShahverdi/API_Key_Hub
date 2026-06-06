@@ -1,4 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import {
   BadgeIcon,
   CardIcon,
@@ -15,9 +18,10 @@ import {
 } from "./icons";
 
 export function Sidebar() {
+  const pathname = usePathname();
   const primaryNavItems = [
-    { label: "Overview", active: true, icon: <HomeIcon /> },
-    { label: "API Playground", icon: <CodeIcon /> },
+    { label: "Overview", href: "/dashboards", icon: <HomeIcon /> },
+    { label: "API Playground", href: "/playground", icon: <CodeIcon /> },
     { label: "Use Cases", icon: <SparkleIcon /> },
     { label: "Billing", icon: <CardIcon /> },
     { label: "Settings", icon: <SettingsIcon /> },
@@ -55,7 +59,8 @@ export function Sidebar() {
         <nav className="mt-9 flex flex-col gap-1">
           {primaryNavItems.map((item) => (
             <SidebarNavItem
-              active={item.active}
+              active={item.href === pathname}
+              href={item.href}
               icon={item.icon}
               key={item.label}
               label={item.label}
@@ -81,11 +86,13 @@ export function Sidebar() {
 function SidebarNavItem({
   active,
   external,
+  href = "#",
   icon,
   label,
 }: {
   active?: boolean;
   external?: boolean;
+  href?: string;
   icon: ReactNode;
   label: string;
 }) {
@@ -96,7 +103,7 @@ function SidebarNavItem({
           ? "text-[#2f6df6]"
           : "text-[#9a9288] hover:bg-white/60 hover:text-[#5d574f]"
       }`}
-      href="#"
+      href={href}
     >
       <span className="flex items-center gap-3">
         {icon}
